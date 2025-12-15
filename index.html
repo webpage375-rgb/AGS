@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABID General Store – Shop Smart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ff6a00;
+      --dark: #222;
+      --light: #f7f7f7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--light); color: var(--dark); }
+
+    /* HEADER */
+    header { background: #fff; padding: 15px 30px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+    .logo { font-family: 'Poppins', sans-serif; font-size: 22px; font-weight: 700; color: var(--primary); }
+    nav { display: flex; gap: 15px; }
+    nav a { text-decoration: none; color: var(--dark); font-weight: 500; transition: color .3s; }
+    nav a:hover { color: var(--primary); }
+    .search input { padding: 10px; border-radius: 6px; border: 1px solid #ddd; width: 250px; }
+    .cart { font-weight: 600; color: var(--primary); }
+
+    /* HERO */
+    .hero { background: linear-gradient(120deg, #ff6a00, #ff9f43); color: #fff; padding: 60px 30px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+    .hero h1 { font-size: 42px; font-family: 'Poppins'; }
+    .hero p { margin: 15px 0; }
+    .hero button { background: #fff; color: var(--primary); padding: 12px 24px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; transition: .3s; }
+    .hero button:hover { background: var(--primary); color: #fff; }
+
+    /* SECTIONS */
+    .section { padding: 40px 30px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+
+    /* PRODUCT CARD */
+    .card { background: #fff; padding: 15px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.08); transition: transform .3s, box-shadow .3s; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,.15); }
+    .card img { width: 100%; border-radius: 8px; }
+    .card h4 { margin: 10px 0; font-size: 16px; }
+    .price { color: var(--primary); font-weight: 700; margin-top: 8px; }
+    .btn { margin-top:10px; padding:8px 12px; border:none; background:var(--primary); color:#fff; border-radius:6px; cursor:pointer; transition:.3s; }
+    .btn:hover { background:#e65c00; }
+
+    /* FOOTER */
+    footer { background: #111; color: #aaa; text-align: center; padding: 20px; margin-top: 40px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🛒 ABID General Store</div>
+  <div class="search"><input id="searchBox" placeholder="Search products..." /></div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Deals</a>
+    <a href="#">Orders</a>
+    <a href="#">Cart (<span id="cartCount">0</span>)</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Smart Shopping Starts Here</h1>
+    <p>Amazon x Daraz inspired shopping experience</p>
+    <button>Shop Now</button>
+  </div>
+  <img src="https://via.placeholder.com/400" alt="Shopping">
+</section>
+
+<section class="section">
+  <h2>🔥 Best Sellers</h2>
+  <div class="grid" id="productGrid"></div>
+</section>
+
+<script>
+  const products = [
+    { category: "Personal Care & Beauty", brand: "GOLDEN PEARL", name: "Golden Pearl Beauty Cream", price: 420, image: "https://via.placeholder.com/300", details: "Daily use beauty cream for glowing skin" },
+    { category: "Baby Care", brand: "CAREBABY", name: "CareBaby Diapers Medium", price: 1250, image: "https://via.placeholder.com/300", details: "Soft & comfortable diapers" },
+    { category: "Household Essentials", brand: "MEC", name: "MEC Toilet Roll 2-Ply", price: 180, image: "https://via.placeholder.com/300", details: "Soft & strong tissue roll" }
+  ];
+
+  const grid = document.getElementById('productGrid');
+  const searchBox = document.getElementById('searchBox');
+  const cartCount = document.getElementById('cartCount');
+  let cart = [];
+
+  function renderProducts(list) {
+    grid.innerHTML = "";
+    list.forEach(product => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <img src="${product.image}" alt="${product.name}" />
+        <h4>${product.name}</h4>
+        <p>${product.details}</p>
+        <div class="price">PKR ${product.price}</div>
+        <button class="btn">Add to Cart</button>
+      `;
+      const btn = card.querySelector('.btn');
+      btn.addEventListener('click', () => addToCart(product));
+      grid.appendChild(card);
+    });
+  }
+
+  function addToCart(product) {
+    cart.push(product);
+    cartCount.textContent = cart.length;
+    alert(`${product.name} added to cart!`);
+  }
+
+  // Initial render
+  renderProducts(products);
+
+  // Search functionality
+  searchBox.addEventListener('input', e => {
+    const keyword = e.target.value.toLowerCase();
+    const filtered = products.filter(p => p.name.toLowerCase().includes(keyword) || p.brand.toLowerCase().includes(keyword));
+    renderProducts(filtered);
+  });
+</script>
+
+<footer>
+  © 2025 ABID General Store · Built with ❤️
+</footer>
+
+</body>
+</html>
